@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HOWLFRAME · İşletmeler için yapay zekâ asistanı</title>
+<meta name="description" content="Müşteri sorularını WhatsApp, Instagram ve sitenizden cevaplayan, randevu alan, hatırlatan ve her pazartesi rapor gönderen yapay zekâ asistanı. Yeni uygulama yok. Her şey WhatsApp'ta.">
+<meta property="og:title" content="HOWLFRAME · Yeni uygulama yok. Her şey WhatsApp'ta.">
+<meta property="og:description" content="İşletmeler için yapay zekâ asistanı: 7/24 cevap, düğmeli randevu, hatırlatma, haftalık rapor.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0E0F12">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-40 -40 634 560'%3E%3Crect x='-40' y='-40' width='634' height='560' rx='90' fill='%230E0F12'/%3E%3Cpath d='M0 92 L92 0 V194 H232 V0 H324 V480 H232 V286 H92 V480 H0 Z' fill='%23F5F3EE'/%3E%3Cpath d='M324 0 H554 L462 92 H324 Z M324 194 H489 L397 286 H324 Z' fill='%23FF4D1F'/%3E%3C/svg%3E">
+<style>
+:root { --murekkep: #0E0F12; --kagit: #F5F3EE; --turuncu: #FF4D1F; --beyaz: #fff; --gri: #5d5d64; --cizgi: #e3dfd6;
+        --koyu-gri: #9a9aa2; --wa: #e7ffdb; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--kagit); color: var(--murekkep); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+a { color: inherit; }
+.kap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+.logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
+.logo svg { width: 30px; height: 30px; }
+.logo span { font-weight: 650; letter-spacing: .18em; font-size: 15px; }
+nav { position: sticky; top: 0; z-index: 20; background: rgba(14,15,18,.92); backdrop-filter: blur(10px); color: var(--kagit); }
+nav .kap { display: flex; align-items: center; justify-content: space-between; height: 62px; gap: 16px; }
+nav .linkler { display: flex; gap: 22px; font-size: 15px; }
+nav .linkler a { text-decoration: none; opacity: .75; }
+nav .linkler a:hover { opacity: 1; }
+.dugme { display: inline-flex; align-items: center; justify-content: center; height: 48px; padding: 0 22px; border-radius: 12px;
+         font-weight: 650; text-decoration: none; border: 0; cursor: pointer; font-size: 16px; white-space: nowrap; }
+.dugme.birincil { background: var(--turuncu); color: #fff; }
+.dugme.ikincil { background: transparent; color: var(--kagit); border: 1px solid rgba(245,243,238,.3); }
+.dugme.kucuk { height: 38px; padding: 0 16px; font-size: 14px; }
+@media (max-width: 760px) { nav .linkler { display: none; } }
+
+.ust { background: var(--murekkep); color: var(--kagit); padding: 72px 0 84px; overflow: hidden; }
+.ust .kap { display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: center; }
+.etiket { display: inline-block; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--turuncu); font-weight: 650; }
+h1 { font-size: clamp(36px, 5.6vw, 60px); line-height: 1.05; margin: 14px 0 18px; letter-spacing: -.02em; }
+h1 em { font-style: normal; color: var(--turuncu); }
+.ust p.alt { font-size: 19px; color: #c9c7c1; margin: 0 0 30px; max-width: 520px; }
+.ust .dugmeler { display: flex; flex-wrap: wrap; gap: 12px; }
+.ust .not { margin-top: 18px; font-size: 14px; color: var(--koyu-gri); }
+@media (max-width: 900px) { .ust .kap { grid-template-columns: 1fr; } .telefon { margin: 0 auto; } }
+
+/* WhatsApp benzeri telefon: mesajlar sistemin gönderdiği metinlere dayanır (onay metni birebir aynı) */
+.telefon { width: 100%; max-width: 340px; background: #ece5dd; color: #111b21; border-radius: 34px; border: 10px solid #1d1e22;
+           box-shadow: 0 30px 80px rgba(0,0,0,.45); overflow: hidden; }
+.telefon .baslik { background: #075e54; color: #fff; padding: 12px 14px; font-size: 15px; font-weight: 600; display: flex; align-items: center; gap: 10px; }
+.telefon .baslik i { width: 30px; height: 30px; border-radius: 50%; background: #1E3A5F; display: inline-block; }
+.telefon .baslik small { display: block; font-weight: 400; font-size: 12px; opacity: .8; }
+.sohbet { padding: 12px 10px 16px; display: flex; flex-direction: column; gap: 7px; font-size: 13.5px; line-height: 1.4; }
+.b { max-width: 86%; padding: 7px 10px; border-radius: 10px; box-shadow: 0 1px 1px rgba(0,0,0,.08); }
+.b.m { align-self: flex-end; background: var(--wa); border-top-right-radius: 2px; }
+.b.a { align-self: flex-start; background: #fff; border-top-left-radius: 2px; }
+.secenek { align-self: flex-start; display: flex; flex-direction: column; gap: 4px; width: 86%; }
+.secenek span { background: #fff; color: #128c7e; text-align: center; padding: 7px; border-radius: 8px; font-weight: 600; font-size: 13px;
+                box-shadow: 0 1px 1px rgba(0,0,0,.08); }
+
+section { padding: 84px 0; scroll-margin-top: 62px; }  /* menüden atlayınca başlık sabit menünün altında kalmasın */
+.bolum-baslik { max-width: 680px; margin-bottom: 40px; }
+h2 { font-size: clamp(28px, 3.6vw, 40px); line-height: 1.15; margin: 10px 0 12px; letter-spacing: -.01em; }
+.bolum-baslik p { color: var(--gri); margin: 0; font-size: 18px; }
+.izgara { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 16px; }
+.kart { background: var(--beyaz); border: 1px solid var(--cizgi); border-radius: 18px; padding: 24px; }
+.kart h3 { margin: 0 0 4px; font-size: 20px; }
+.kart .kod { font-size: 13px; letter-spacing: .1em; color: var(--turuncu); font-weight: 700; }
+.kart p { margin: 8px 0 12px; color: var(--gri); font-size: 15.5px; }
+.kart ul { margin: 0; padding-left: 18px; font-size: 15px; }
+.kart li { margin: 4px 0; }
+
+.koyu { background: var(--murekkep); color: var(--kagit); }
+.koyu .bolum-baslik p { color: #b9b7b1; }
+.adimlar { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 16px; counter-reset: a; }
+.adim { border: 1px solid rgba(245,243,238,.14); border-radius: 18px; padding: 24px; }
+.adim::before { counter-increment: a; content: counter(a); display: inline-flex; width: 34px; height: 34px; border-radius: 50%;
+                background: var(--turuncu); color: #fff; font-weight: 700; align-items: center; justify-content: center; margin-bottom: 12px; }
+.adim h3 { margin: 0 0 6px; font-size: 19px; }
+.adim p { margin: 0; color: #c9c7c1; font-size: 15.5px; }
+
+.sektorler { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr)); gap: 12px; }
+.sektor { display: block; text-decoration: none; background: var(--beyaz); border: 1px solid var(--cizgi); border-radius: 16px; padding: 18px; }
+.sektor:hover { border-color: var(--turuncu); }
+.sektor b { display: block; font-size: 17px; }
+.sektor span { display: block; color: var(--gri); font-size: 14px; margin: 4px 0 10px; }
+.sektor em { font-style: normal; color: var(--turuncu); font-weight: 650; font-size: 14px; }
+
+.ilkeler { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 14px 28px; }
+.ilke b { display: block; font-size: 17px; margin-bottom: 2px; }
+.ilke span { color: var(--gri); font-size: 15.5px; }
+
+details { background: var(--beyaz); border: 1px solid var(--cizgi); border-radius: 14px; padding: 16px 20px; margin-bottom: 10px; }
+summary { font-weight: 650; cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; color: var(--turuncu); font-weight: 700; }
+details[open] summary::after { content: "–"; }
+details p { margin: 10px 0 0; color: var(--gri); font-size: 15.5px; }
+
+.iletisim { text-align: center; }
+.iletisim h2 { max-width: 640px; margin: 10px auto 14px; }
+.iletisim p { color: #b9b7b1; max-width: 560px; margin: 0 auto 28px; }
+.iletisim .dugmeler { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+footer { background: var(--murekkep); color: var(--koyu-gri); font-size: 14px; padding: 28px 0 36px; border-top: 1px solid rgba(245,243,238,.08); }
+footer .kap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: center; }
+</style>
+</head>
+<body>
+<nav aria-label="Ana menü"><div class="kap">
+  <a class="logo" href="#" aria-label="HOWLFRAME ana sayfa">
+    <svg viewBox="-20 -20 594 520" aria-hidden="true"><path d="M0 92 L92 0 V194 H232 V0 H324 V480 H232 V286 H92 V480 H0 Z" fill="#F5F3EE"/><path d="M324 0 H554 L462 92 H324 Z M324 194 H489 L397 286 H324 Z" fill="#FF4D1F"/></svg>
+    <span>HOWLFRAME</span></a>
+  <div class="linkler"><a href="#urunler">Ürünler</a><a href="#nasil">Nasıl çalışır</a><a href="#demo">Canlı demo</a><a href="#sss">SSS</a></div>
+  <a class="dugme birincil kucuk" href="#iletisim">Ücretsiz deneyin</a>
+</div></nav>
+
+<header class="ust"><div class="kap">
+  <div>
+    <span class="etiket">İşletmeler için yapay zekâ asistanı</span>
+    <h1>Yeni uygulama yok.<br><em>Her şey WhatsApp'ta.</em></h1>
+    <p class="alt">Müşterilerinizin sorularını WhatsApp, Instagram ve sitenizden saniyeler içinde cevaplar, randevu alır,
+      hatırlatır; cevaplayamadığını size iletir. Siz işinize bakarsınız.</p>
+    <div class="dugmeler">
+      <a class="dugme birincil" href="#iletisim">2 gün ücretsiz deneyin</a>
+      <a class="dugme ikincil" href="#demo">Canlı demoyu görün</a>
+    </div>
+    <p class="not">Kurulum sizin bilgilerinizle yapılır · Asistan kendini müşteriye yapay zekâ olarak tanıtır</p>
+  </div>
+  <div class="telefon" role="img" aria-label="WhatsApp'ta randevu alma örneği">
+    <div class="baslik"><i></i><div>Usta Berber<small>yapay zekâ asistanı</small></div></div>
+    <div class="sohbet" aria-hidden="true">
+      <div class="b m">Merhaba, yarın akşam saç sakal için randevu alabilir miyim?</div>
+      <div class="b a">Yarın Saç + Sakal için boş saatler 👇</div>
+      <div class="secenek"><span>18:00</span><span>18:15</span><span>18:45</span></div>
+      <div class="b m">18:00</div>
+      <div class="b a">✅ Randevunuz alındı, Emre!<br>Cuma 27 Kasım · 18:00 · Saç + Sakal (45 dk) · Mehmet Usta · 600 TL<br><br>Randevudan önce size hatırlatma göndereceğim.</div>
+    </div>
+  </div>
+</div></header>
+
+<section id="urunler"><div class="kap">
+  <div class="bolum-baslik"><span class="etiket">Ürünler</span>
+    <h2>Müşteriyle ilk mesajdan randevuya, randevudan yoruma kadar</h2>
+    <p>İhtiyacınız olanı seçin; hepsi aynı WhatsApp numaranız üzerinden, birlikte çalışır.</p></div>
+  <div class="izgara">
+    <div class="kart"><span class="kod">HF CONCIERGE</span><h3>7/24 müşteri asistanı</h3>
+      <p>WhatsApp, Instagram ve web sitenizden gelen soruları sadece sizin bilgilerinizle cevaplar.</p>
+      <ul><li>Bilmediğini uydurmaz, size iletir</li><li>Sesli mesajı anlar</li><li>Siz cevap yazınca susar, konuşmayı size bırakır</li></ul></div>
+    <div class="kart"><span class="kod">HF BOOKING</span><h3>Düğmeli randevu</h3>
+      <p>Müşteri hizmet, usta, gün ve saati dokunarak seçer; boş saatleri sistem hesaplar.</p>
+      <ul><li>Aynı saate iki randevu yazılmaz</li><li>Hatırlatma, iptal, saat değiştirme, bekleme listesi</li><li>Gelmeyen müşteriden onay ister</li></ul></div>
+    <div class="kart"><span class="kod">HF PULSE</span><h3>Haftalık rapor</h3>
+      <p>Her pazartesi WhatsApp'tan: kaç mesaj geldi, kaç randevu alındı, size ne kadar zaman kazandırdı.</p>
+      <ul><li>Asistanın bilemediği sorular</li><li>Memnuniyet ve Google yorum bağlantısı</li><li>En yoğun gün ve saat</li></ul></div>
+    <div class="kart"><span class="kod">HF LAUNCH</span><h3>İşletme sitesi</h3>
+      <p>Menü, hizmetler ya da ilanlarınızla hızlı açılan, telefona uyumlu bir site; asistan içinde hazır.</p>
+      <ul><li>Şu an açık / kapalı bilgisi</li><li>Google'ın okuyacağı işletme bilgileri</li><li>Yol tarifi, ara, mesaj yaz</li></ul></div>
+  </div>
+</div></section>
+
+<section id="nasil" class="koyu"><div class="kap">
+  <div class="bolum-baslik"><span class="etiket">Nasıl çalışır</span>
+    <h2>Panel yok, eğitim yok</h2>
+    <p>Değişiklikleri WhatsApp'tan yazarsınız: "Saç kesimi 450 TL oldu", "Yarın 12-14 kapalıyım", "takvim".</p></div>
+  <div class="adimlar">
+    <div class="adim"><h3>Bilgilerinizi alırız</h3><p>Hizmetler ve süreleri, fiyatlar, çalışma saatleri, kurallarınız. Fiyat listenizin fotoğrafı yeter.</p></div>
+    <div class="adim"><h3>2 gün ücretsiz deneyin</h3><p>Asistan sizin bilgilerinizle çalışır; müşteri gibi yazıp kendiniz deneyin.</p></div>
+    <div class="adim"><h3>Beğenirseniz devam</h3><p>Her randevu ve iletilen soru WhatsApp'ınıza gelir; günün listesi her sabah, rapor her pazartesi.</p></div>
+  </div>
+</div></section>
+
+<section id="demo"><div class="kap">
+  <div class="bolum-baslik"><span class="etiket">Canlı demo</span>
+    <h2>Sektörünüzü seçin, asistanla konuşun</h2>
+    <p>Hayali işletmelerle gerçek asistan: sektörünüzü seçin, canlı demoyu size özel gösterelim.</p></div>
+  <div class="sektorler">
+    <a class="sektor" href="#iletisim"><b>Berber</b><span>Usta seçimi, düğmeli randevu</span><em>Canlı demo iste →</em></a>
+    <a class="sektor" href="#iletisim"><b>Kuaför / güzellik</b><span>Hizmete göre uzman ve süre</span><em>Canlı demo iste →</em></a>
+    <a class="sektor" href="#iletisim"><b>Klinik / diyetisyen</b><span>Sağlık tavsiyesi vermez, size iletir</span><em>Canlı demo iste →</em></a>
+    <a class="sektor" href="#iletisim"><b>Kafe / restoran</b><span>Menü soruları, rezervasyon</span><em>Canlı demo iste →</em></a>
+    <a class="sektor" href="#iletisim"><b>Emlak</b><span>İlan soruları, yer gösterme talebi</span><em>Canlı demo iste →</em></a>
+    <a class="sektor" href="#iletisim"><b>Mağaza</b><span>Ürün, kargo, iade soruları</span><em>Canlı demo iste →</em></a>
+    <a class="sektor" href="#iletisim"><b>Teknik servis / tamir</b><span>Arıza formu, fotoğraf, iş kartı</span><em>Canlı demo iste →</em></a>
+    <a class="sektor" href="#iletisim"><b>Pilates / spor / kurs</b><span>Ders programı, kontenjan, sıra</span><em>Canlı demo iste →</em></a>
+    <a class="sektor" href="#iletisim"><b>Paket servis</b><span>Sepet, en az tutar, sipariş fişi</span><em>Canlı demo iste →</em></a>
+    <a class="sektor" href="#iletisim"><b>Otel / pansiyon</b><span>Boş oda, toplam fiyat, onay</span><em>Canlı demo iste →</em></a>
+  </div>
+</div></section>
+
+<section><div class="kap">
+  <div class="bolum-baslik"><span class="etiket">İlkelerimiz</span><h2>Müşterinize yanlış bilgi gitmesin diye</h2></div>
+  <div class="ilkeler">
+    <div class="ilke"><b>Saatleri yapay zekâ değil sistem hesaplar</b><span>Boş saat uydurulamaz; dolu saate randevu yazılmaz.</span></div>
+    <div class="ilke"><b>Bilmediğini size iletir</b><span>Cevabı bilgilerinizde yoksa tahmin etmez; soruyu WhatsApp'ınıza gönderir.</span></div>
+    <div class="ilke"><b>Kendini tanıtır</b><span>Müşteriye ilk mesajda bir yapay zekâ asistanı olduğunu söyler.</span></div>
+    <div class="ilke"><b>Tavsiye vermez</b><span>Sağlık, hukuk ve para konularında görüş bildirmez; size iletir.</span></div>
+    <div class="ilke"><b>Veriler süresi dolunca silinir</b><span>Konuşmalar 90 gün, randevudaki kişisel bilgiler 1 yıl sonra kendiliğinden silinir.</span></div>
+    <div class="ilke"><b>Kontrol sizde</b><span>İstediğiniz an bir konuşmayı devralırsınız; asistan siz bitirene kadar susar.</span></div>
+  </div>
+</div></section>
+
+<section id="sss" style="padding-top:0"><div class="kap">
+  <div class="bolum-baslik"><span class="etiket">Sık sorulanlar</span><h2>Merak edilenler</h2></div>
+  <details><summary>Müşterilerim yeni bir uygulama indirmek zorunda mı?</summary>
+    <p>Hayır. Müşterileriniz size zaten yazdıkları yerden (WhatsApp, Instagram, siteniz) yazar; randevuyu da orada düğmelere dokunarak alır.</p></details>
+  <details><summary>Asistan yanlış bir şey söylerse?</summary>
+    <p>Asistan sadece verdiğiniz bilgileri kullanır ve cevabı ikinci bir kontrolden geçirir. Bilgilerde olmayan bir soruda tahmin etmez,
+      soruyu size iletir. Randevu saatleri ve kuralları yapay zekâ değil sistem uygular.</p></details>
+  <details><summary>Fiyat ne kadar?</summary>
+    <p>İşletmenizin mesaj sayısına ve seçtiğiniz ürünlere göre değişir. 2 günlük ücretsiz denemeden sonra size özel teklif hazırlarız.</p></details>
+  <details><summary>Kurulum ne kadar sürer?</summary>
+    <p>Bilgileriniz hazırsa deneme aynı gün başlar. Asistanın bağlanacağı WhatsApp Business numarası için Meta'nın işletme doğrulaması gerekir.</p></details>
+  <details><summary>Fiyatı ya da çalışma saatini değiştirmek istersem?</summary>
+    <p>WhatsApp'tan yazmanız yeterli: "Saç kesimi 450 TL oldu", "Pazar günleri artık kapalıyız". Asistan ne anladığını yazar, siz "evet" deyince uygulanır.</p></details>
+  <details><summary>Müşterilerimin bilgileri ne oluyor?</summary>
+    <p>Bilgiler sadece size hizmet vermek için kullanılır ve satılmaz. Mesajların iletilmesi ve cevaplanması için
+      mesajlaşma (Meta) ve yapay zekâ altyapı sağlayıcıları tarafından işlenir. Konuşmalar 90 gün sonra silinir.
+      Aydınlatma metni ve sözleşme kurulumda size verilir.</p></details>
+</div></section>
+
+<section id="iletisim" class="koyu iletisim"><div class="kap">
+  <span class="etiket">Ücretsiz deneme</span>
+  <h2>İşletmeniz için 2 günlük denemeyi başlatalım</h2>
+  <p>Bize yazın; işletmenizi ve sektörünüzü söyleyin, denemeyi sizin bilgilerinizle hazırlayalım.</p>
+  <div class="dugmeler">
+    <a class="dugme birincil" href="https://instagram.com/howlframestudio" target="_blank" rel="noopener">Instagram'dan yazın</a>
+    <a class="dugme ikincil" href="mailto:howlframestudio@gmail.com?subject=%C3%9Ccretsiz%20deneme">howlframestudio@gmail.com</a>
+  </div>
+</div></section>
+
+<footer><div class="kap">
+  <a class="logo" href="#"><svg viewBox="-20 -20 594 520" aria-hidden="true"><path d="M0 92 L92 0 V194 H232 V0 H324 V480 H232 V286 H92 V480 H0 Z" fill="#F5F3EE"/><path d="M324 0 H554 L462 92 H324 Z M324 194 H489 L397 286 H324 Z" fill="#FF4D1F"/></svg><span>HOWLFRAME</span></a>
+  <span>© 2026 HOWLFRAME · İşletmeler için yapay zekâ asistanı</span>
+</div></footer>
+</body>
+</html>
